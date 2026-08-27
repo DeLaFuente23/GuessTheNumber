@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Guess The Number</title>
+<style>
+  body {
+    font-family: sans-serif;
+    text-align: center;
+    padding: 20px;
+    background: #111;
+    color: white;
+  }
+
+  h1 {
+    font-size: 8vw;
+  }
+
+  input {
+    padding: 12px;
+    width: 70%;
+    font-size: 4vw;
+    margin-bottom: 15px;
+  }
+
+  button {
+    padding: 12px 18px;
+    font-size: 4vw;
+    margin: 5px;
+    cursor: pointer;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    margin: 60px 0;
+    padding-bottom: 20px;
+  }
+
+  a {
+    font-size: 5vw;
+    color: #4da6ff;
+    text-decoration: none;
+  }
+
+  img {
+    margin-top: 20px;
+    width: 80vw;
+    max-width: 350px;
+    height: auto;
+  }
+</style>
+</head>
+<body>
+
+<h1>Guess The Number 🎲</h1>
+
+<input id="players" placeholder="Enter names separated by commas">
+<br>
+
+<button onclick="startGame()">Start Game</button>
+<button onclick="resetGame()">Reset</button>
+
+<ul id="links"></ul>
+
+<script src="script.js"></script>
+
+</body>
+</html>
