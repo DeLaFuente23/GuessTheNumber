@@ -253,8 +253,6 @@
   <script>
     const params = new URLSearchParams(window.location.search);
     const name = params.get("name");
-    const playerIndex = parseInt(params.get("player"));
-    const totalPlayers = parseInt(params.get("total"));
 
     document.getElementById("title").innerText = `${name}, put your phone on your forehead.`;
 
@@ -280,17 +278,17 @@
       }
     }
 
-    async function setup() {
-      const res = await fetch("numbers.json");
-      let numbers = await res.json();
+    function setup() {
+      try {
+        const assignedPool = JSON.parse(params.get("pool") || "[]");
+        playerPool = Array.isArray(assignedPool) ? assignedPool : [];
+      } catch (error) {
+        playerPool = [];
+      }
 
-      numbers = numbers.sort(() => Math.random() - 0.5);
-
-      const chunkSize = Math.ceil(numbers.length / totalPlayers);
-      playerPool = numbers.slice(
-        playerIndex * chunkSize,
-        (playerIndex + 1) * chunkSize
-      );
+      if (playerPool.length === 0) {
+        document.querySelector(".subtitle").innerText = "This player link is invalid. Please generate a new round.";
+      }
     }
 
     setup();
